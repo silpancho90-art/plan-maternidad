@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Informe Ejecutivo - Planes de Maternidad</title>
+<style>
+  :root{
+    --primary:#0E5B54;      /* teal profundo */
+    --primary2:#14857A;     /* teal medio */
+    --accent:#D6336C;       /* rosa maternidad */
+    --accent-soft:#FBE7EF;  /* rosa claro */
+    --gold:#C9A227;
+    --silver:#8C9BA5;
+    --bronze:#B06C36;
+    --ink:#1F2A2A;
+    --muted:#5A6B6B;
+    --line:#D8E3E1;
+    --bg-soft:#F4F8F7;
+    --green:#1B8A5A;
+    --green-bg:#E4F4EC;
+    --red:#C0392B;
+    --red-bg:#FBE6E3;
+    --amber:#B7791F;
+    --amber-bg:#FBF1DC;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 16mm 14mm 18mm 14mm;
+    @bottom-center{
+      content: "Informe comparativo de Planes de Maternidad  ·  Nacional Seguros Vida y Salud S.A.  ·  Página " counter(page) " de " counter(pages);
+      font-family: "DejaVu Sans", sans-serif;
+      font-size: 7.5pt;
+      color: #8A9A98;
+    }
+  }
+  @page landscape {
+    size: A4 landscape;
+    margin: 14mm 12mm 16mm 12mm;
+    @bottom-center{
+      content: "Tabla comparativa general  ·  Página " counter(page) " de " counter(pages);
+      font-family: "DejaVu Sans", sans-serif;
+      font-size: 7.5pt;
+      color: #8A9A98;
+    }
+  }
+  @page cover { margin: 0; }
+
+  *{ box-sizing: border-box; }
+  body{
+    font-family: "DejaVu Sans", "Noto Sans", sans-serif;
+    color: var(--ink);
+    font-size: 10pt;
+    line-height: 1.5;
+    margin: 0;
+  }
+  h1,h2,h3,h4{ font-family:"DejaVu Sans", sans-serif; line-height:1.2; }
+
+  /* ---------- COVER ---------- */
+  .cover{
+    page: cover;
+    height: 297mm;
+    background: linear-gradient(150deg, #0E5B54 0%, #14857A 55%, #1aa291 100%);
+    color: #fff;
+    padding: 30mm 22mm;
+    position: relative;
+  }
+  .cover .deco{
+    position:absolute; right:-40mm; top:-40mm;
+    width:160mm; height:160mm; border-radius:50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .cover .deco2{
+    position:absolute; right:10mm; bottom:18mm;
+    width:90mm; height:90mm; border-radius:50%;
+    background: rgba(214,51,108,0.18);
+  }
+  .cover .kicker{
+    font-size:11pt; letter-spacing:3px; text-transform:uppercase;
+    color:#CFF0EA; font-weight:bold; margin-bottom:8mm;
+  }
+  .cover h1{
+    font-size:34pt; margin:0 0 6mm 0; font-weight:bold; line-height:1.12;
+  }
+  .cover .sub{
+    font-size:13pt; color:#E6FAF6; max-width:130mm; line-height:1.5;
+  }
+  .cover .pill-row{ margin-top:14mm; }
+  .cover .pill{
+    display:inline-block; background:rgba(255,255,255,0.15);
+    border:1px solid rgba(255,255,255,0.35);
+    border-radius:30px; padding:5px 16px; font-size:10pt; margin:0 6px 8px 0;
+  }
+  .cover .meta{
+    position:absolute; left:22mm; bottom:22mm; right:22mm;
+    border-top:1px solid rgba(255,255,255,0.3);
+    padding-top:6mm; font-size:9.5pt; color:#DDF3EF;
+    display:flex; justify-content:space-between;
+  }
+  .cover .price-band{
+    margin-top:16mm; background:rgba(255,255,255,0.12);
+    border-radius:14px; padding:8mm 9mm; max-width:150mm;
+    border:1px solid rgba(255,255,255,0.25);
+  }
+  .cover .price-band .lbl{ font-size:9.5pt; color:#CFF0EA; letter-spacing:1px; text-transform:uppercase; }
+  .cover .price-band .val{ font-size:20pt; font-weight:bold; margin-top:3px; }
+
+  /* ---------- GENERIC ---------- */
+  .section-title{
+    color:var(--primary);
+    font-size:18pt;
+    margin: 0 0 4mm 0;
+    padding-bottom: 3mm;
+    border-bottom: 3px solid var(--accent);
+    font-weight:bold;
+  }
+  .section-title .ic{ color:var(--accent); }
+  h3.sub-title{
+    color:var(--primary2); font-size:12.5pt; margin:4mm 0 1.5mm 0;
+  }
+  h4{ color:var(--ink); font-size:10.5pt; margin:4mm 0 1mm 0; }
+  p{ margin:0 0 3mm 0; }
+  .lead{ color:var(--muted); font-size:10.5pt; }
+  ul{ margin:0 0 3mm 0; padding-left:0; list-style:none; }
+  li{ margin:1.5mm 0; padding-left:7mm; position:relative; }
+  li:before{ content:"›"; color:var(--accent); font-weight:bold; position:absolute; left:2mm; top:-0.5mm; font-size:12pt; }
+  ul.check li:before{ content:"\2713"; color:var(--green); font-size:10pt; top:0; }
+  ul.cross  li:before{ content:"\2717"; color:var(--red);   font-size:10pt; top:0; }
+  ul.plus   li:before{ content:"\002B"; color:var(--primary2); font-weight:bold; }
+
+  .page-break{ page-break-before: always; }
+
+  /* ---------- CALLOUT ---------- */
+  .callout{
+    border-radius:12px; padding:6mm 7mm; margin:5mm 0;
+    background:var(--accent-soft); border:1px solid #F2C4D6;
+  }
+  .callout.warn{ background:var(--amber-bg); border-color:#EAD6A6; }
+  .callout.info{ background:var(--bg-soft); border-color:var(--line); }
+  .callout h3{ margin:0 0 3mm 0; color:var(--accent); font-size:13pt; }
+  .callout.warn h3{ color:var(--amber); }
+  .callout.info h3{ color:var(--primary); }
+
+  /* ---------- STAT CARDS ---------- */
+  .stat-row{ display:flex; gap:4mm; margin:4mm 0; }
+  .stat{
+    flex:1; background:#fff; border:1px solid var(--line);
+    border-top:4px solid var(--primary2); border-radius:10px; padding:3.5mm;
+    text-align:center;
+  }
+  .stat .num{ font-size:17pt; font-weight:bold; color:var(--primary); line-height:1; }
+  .stat .lbl{ font-size:8pt; color:var(--muted); margin-top:1.5mm; text-transform:uppercase; letter-spacing:.5px; }
+  .stat.accent{ border-top-color:var(--accent); }
+  .stat.accent .num{ color:var(--accent); }
+
+  /* ---------- TABLES ---------- */
+  table{ border-collapse:collapse; width:100%; font-size:8.6pt; }
+  .cmp th, .cmp td{ border:1px solid var(--line); padding:3px 6px; vertical-align:top; text-align:left; }
+  .cmp thead th{
+    background:var(--primary); color:#fff; font-size:8.6pt; text-align:center;
+    line-height:1.25;
+  }
+  .cmp thead th .pn{ font-size:9.5pt; font-weight:bold; display:block; }
+  .cmp thead th .pp{ font-size:8pt; font-weight:normal; color:#CFF0EA; display:block; }
+  .cmp tbody th{
+    background:var(--bg-soft); color:var(--primary); text-align:left;
+    width:34mm; font-weight:bold; font-size:8.4pt;
+  }
+  .cmp tbody tr:nth-child(even) td{ background:#FBFDFC; }
+  .cmp td.center{ text-align:center; }
+  .price-cell{ font-weight:bold; color:var(--accent); font-size:10pt; text-align:center; }
+
+  .yes,.no,.partial{
+    display:inline-block; border-radius:20px; padding:1px 8px; font-size:8pt; font-weight:bold; white-space:nowrap;
+  }
+  .yes{ background:var(--green-bg); color:var(--green); }
+  .no{ background:var(--red-bg); color:var(--red); }
+  .partial{ background:var(--amber-bg); color:var(--amber); }
+
+  /* ---------- PLAN CARDS ---------- */
+  .plan-card{
+    border:1px solid var(--line); border-radius:12px; overflow:hidden;
+    margin:5mm 0 7mm 0; page-break-inside: avoid;
+  }
+  .plan-head{
+    padding:5mm 6mm; color:#fff; display:flex; justify-content:space-between; align-items:center;
+  }
+  .plan-head.t1{ background:linear-gradient(120deg,#5E7480,#8C9BA5); }
+  .plan-head.t2{ background:linear-gradient(120deg,#0E5B54,#14857A); }
+  .plan-head.t3{ background:linear-gradient(120deg,#0E5B54,#1aa291); }
+  .plan-head.t4{ background:linear-gradient(120deg,#9A7B12,#C9A227); }
+  .plan-head .rank{
+    background:rgba(255,255,255,0.22); border-radius:50%; width:11mm; height:11mm;
+    display:inline-flex; align-items:center; justify-content:center; font-size:13pt; font-weight:bold; margin-right:5mm;
+  }
+  .plan-head .pttl{ font-size:14pt; font-weight:bold; }
+  .plan-head .psub{ font-size:8.7pt; opacity:.92; }
+  .plan-head .pprice{ text-align:right; }
+  .plan-head .pprice .v{ font-size:18pt; font-weight:bold; line-height:1; }
+  .plan-head .pprice .u{ font-size:8pt; opacity:.9; }
+  .plan-body{ padding:5mm 6mm; }
+  .two-col{ display:flex; gap:6mm; }
+  .two-col > div{ flex:1; }
+  .mini-h{ font-size:9.5pt; font-weight:bold; margin:0 0 1.5mm 0; }
+  .mini-h.inc{ color:var(--green); }
+  .mini-h.exc{ color:var(--red); }
+  .tagline{ background:var(--bg-soft); border-left:4px solid var(--accent); padding:3mm 4mm; border-radius:0 8px 8px 0; font-size:9pt; margin:3mm 0; }
+  .reco{ background:var(--accent-soft); border-radius:8px; padding:4mm 5mm; margin-top:3mm; font-size:9.2pt; }
+  .reco b{ color:var(--accent); }
+
+  .badge-key{ font-size:8.5pt; color:var(--muted); margin:3mm 0; }
+  .badge-key .yes,.badge-key .no,.badge-key .partial{ margin-right:4px; }
+
+  /* ---------- MEDALS ---------- */
+  .medal-row{ margin:5mm 0; }
+  .medal{
+    display:flex; align-items:center; gap:5mm; border:1px solid var(--line);
+    border-radius:12px; padding:5mm 6mm; margin-bottom:4mm; background:#fff;
+    page-break-inside: avoid;
+  }
+  .medal .disc{
+    width:16mm; height:16mm; border-radius:50%; flex:0 0 16mm;
+    display:flex; align-items:center; justify-content:center;
+    font-size:15pt; font-weight:bold; color:#fff;
+  }
+  .medal.g .disc{ background:linear-gradient(135deg,#E6C24A,#C9A227); }
+  .medal.s .disc{ background:linear-gradient(135deg,#B9C4CC,#8C9BA5); }
+  .medal.b .disc{ background:linear-gradient(135deg,#CE935B,#B06C36); }
+  .medal.g{ border-left:5px solid var(--gold); }
+  .medal.s{ border-left:5px solid var(--silver); }
+  .medal.b{ border-left:5px solid var(--bronze); }
+  .medal .mttl{ font-size:11pt; font-weight:bold; color:var(--primary); }
+  .medal .mtxt{ font-size:9pt; color:var(--muted); }
+
+  .qa{ margin:4mm 0; }
+  .qa .q{ font-weight:bold; color:var(--primary2); font-size:10pt; }
+  .qa .a{ font-size:9.6pt; }
+  .qa .a b{ color:var(--accent); }
+
+  .note{ font-size:8.3pt; color:var(--muted); }
+  hr.soft{ border:0; border-top:1px solid var(--line); margin:6mm 0; }
+  .hl{ background:#FFF3B0; padding:0 3px; border-radius:3px; font-weight:bold; }
+  .src-list li{ font-size:8.6pt; color:var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <div class="deco"></div>
+  <div class="deco2"></div>
+  <div class="kicker">Informe Ejecutivo · Análisis Comparativo</div>
+  <h1>Planes de Maternidad<br>Maternidad Plena</h1>
+  <div class="sub">Comparación clara y sencilla de los planes prepagados de maternidad de
+  <b>Nacional Seguros Vida y Salud S.A.</b>, pensada para ayudarte a elegir con confianza,
+  aunque no sepas nada de seguros.</div>
+
+  <div class="price-band">
+    <div class="lbl">4 planes analizados · Precio mensual</div>
+    <div class="val">desde Bs 885 &nbsp;hasta&nbsp; Bs 1.675</div>
+  </div>
+
+  <div class="pill-row" style="margin-top:14mm;">
+    <span class="pill">Cobertura: Santa Cruz de la Sierra</span>
+    <span class="pill">Clínica de las Américas</span>
+    <span class="pill">Cesárea programada</span>
+  </div>
+
+  <div class="meta">
+    <div><b>Preparado para:</b> Clientes y equipo comercial</div>
+    <div><b>Fecha:</b> 12 de junio de 2026</div>
+  </div>
+</div>
+
+<!-- ============ LO MÁS IMPORTANTE ============ -->
+<div>
+  <h2 class="section-title"><span class="ic">&#9888;</span> Lo más importante que debes saber antes de contratar</h2>
+  <p class="lead">Lee estos 8 puntos antes que cualquier otra cosa. Resumen lo esencial y evitan sorpresas.</p>
+
+  <div class="callout warn">
+    <ul>
+      <li><b>Cubren cesárea PROGRAMADA, no parto normal.</b> Todos los planes están diseñados para una cesárea planificada. El parto normal (vaginal) <span class="hl">no aparece como cubierto</span> en ningún documento.</li>
+      <li><b>No cubren emergencias.</b> Son planes de "sistema cerrado" con atención solo agendada. <span class="hl">No se menciona cobertura de urgencias</span> ni complicaciones fuera del listado.</li>
+      <li><b>Solo en un lugar:</b> la atención es únicamente en la <b>Clínica de las Américas</b>, en <b>Santa Cruz de la Sierra</b>. Si te atiendes en otro lado, no está cubierto.</li>
+      <li><b>Solo cubre lo que está en la lista (Anexo 2).</b> Cualquier estudio, medicamento o servicio extra lo paga la clienta.</li>
+      <li><b>Aplica para un (1) solo bebé.</b> Embarazos múltiples no están contemplados.</li>
+      <li><b>Si pagas a crédito, la cirugía se "activa" recién después de varias cuotas:</b> <span class="hl">5 cuotas</span> pagadas en el plan a 12 meses, o <span class="hl">10 cuotas</span> en el plan a 24 meses. Si dejas de pagar, la cobertura se suspende.</li>
+      <li><b>Es personal e intransferible.</b> No se puede ceder ni prestar a otra persona.</li>
+      <li><b>La diferencia entre planes son 2 cosas:</b> si incluye <b>control prenatal</b> (planes Gold) y si incluye los <b>honorarios del equipo médico</b> (planes "Con honorarios"). Todo lo demás es muy parecido.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ RESUMEN EJECUTIVO ============ -->
+<div class="page-break">
+  <h2 class="section-title"><span class="ic">&#9632;</span> Resumen ejecutivo</h2>
+
+  <div class="stat-row">
+    <div class="stat"><div class="num">4</div><div class="lbl">Planes analizados</div></div>
+    <div class="stat accent"><div class="num">Bs 885</div><div class="lbl">Precio más bajo / mes</div></div>
+    <div class="stat accent"><div class="num">Bs 1.675</div><div class="lbl">Precio más alto / mes</div></div>
+    <div class="stat"><div class="num">Bs 790</div><div class="lbl">Diferencia mín–máx</div></div>
+  </div>
+
+  <h3 class="sub-title">¿Cuántos planes hay y cómo se llaman?</h3>
+  <p>Se analizaron <b>4 planes</b> del producto <b>"Maternidad Plena - Prepaga"</b> de Nacional Seguros Vida y Salud S.A.
+  En realidad son <b>2 planes base</b> (Gold y Silver), cada uno en <b>2 versiones</b>: con y sin honorarios médicos.</p>
+
+  <table class="cmp" style="margin:4mm 0;">
+    <thead>
+      <tr>
+        <th style="text-align:left;">Plan</th>
+        <th>¿Control prenatal?</th>
+        <th>¿Honorarios médicos?</th>
+        <th>Precio mensual</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th>Silver · Sin honorarios médicos</th><td class="center"><span class="no">&#10007; No</span></td><td class="center"><span class="no">&#10007; No</span></td><td class="price-cell">Bs 885</td></tr>
+      <tr><th>Gold · Sin honorarios médicos</th><td class="center"><span class="yes">&#10003; Sí</span></td><td class="center"><span class="no">&#10007; No</span></td><td class="price-cell">Bs 1.275</td></tr>
+      <tr><th>Silver · Con honorarios médicos</th><td class="center"><span class="no">&#10007; No</span></td><td class="center"><span class="yes">&#10003; Sí</span></td><td class="price-cell">Bs 1.300</td></tr>
+      <tr><th>Gold · Con honorarios médicos</th><td class="center"><span class="yes">&#10003; Sí</span></td><td class="center"><span class="yes">&#10003; Sí</span></td><td class="price-cell">Bs 1.675</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub-title">Rango de precios</h3>
+  <p>Los precios <b>mensuales</b> van desde <b class="hl">Bs 885</b> (el más económico) hasta <b class="hl">Bs 1.675</b> (el más completo),
+  una diferencia de <b>Bs 790 por mes</b>. Los documentos <b>solo indican el precio mensual</b>; no se menciona un precio anual oficial
+  (más adelante incluimos una estimación referencial).</p>
+
+  <h3 class="sub-title">Principales diferencias entre planes</h3>
+  <ul>
+    <li><b>Gold vs. Silver:</b> los planes <b>Gold</b> incluyen el <b>control prenatal completo</b> (consultas, ecografías y laboratorios de los 3 trimestres). Los <b>Silver</b> NO; se concentran solo en la cirugía.</li>
+    <li><b>Con honorarios vs. Sin honorarios:</b> los planes <b>"Con honorarios médicos"</b> pagan al equipo médico (obstetra, ayudante, anestesiólogo, neonatólogo e instrumentador). Los <b>"Sin honorarios"</b> cubren clínica, medicamentos y materiales, pero <b>no</b> los honorarios de esos médicos.</li>
+    <li><b>Todo lo demás es igual:</b> los 4 cubren la cesárea programada (servicios de clínica, medicamentos y materiales), las consultas prequirúrgicas, los laboratorios del recién nacido y la hospitalización asociada.</li>
+  </ul>
+
+  <h3 class="sub-title">Recomendación general según presupuesto</h3>
+  <ul class="plus">
+    <li><b>Presupuesto ajustado:</b> Silver Sin honorarios (Bs 885). Cubre la cesárea pero deberás pagar aparte el control prenatal y los honorarios médicos.</li>
+    <li><b>Equilibrio (mejor relación costo–beneficio):</b> Gold Sin honorarios (Bs 1.275). Suma todo el control prenatal por un costo bajo; faltan solo los honorarios médicos.</li>
+    <li><b>Máxima tranquilidad:</b> Gold Con honorarios (Bs 1.675). Es el más completo: prenatal + cirugía + honorarios del equipo médico.</li>
+  </ul>
+</div>
+
+<!-- ============ TABLA COMPARATIVA (LANDSCAPE) ============ -->
+<div class="page-break" style="page: landscape;">
+  <h2 class="section-title"><span class="ic">&#9636;</span> Tabla comparativa general</h2>
+  <div class="badge-key">
+    Referencias: <span class="yes">&#10003; Sí / Incluido</span>
+    <span class="no">&#10007; No / No incluido</span>
+    <span class="partial">&#9679; Parcial</span>
+    &nbsp;·&nbsp; Planes ordenados de menor a mayor precio. Montos en bolivianos (Bs).
+  </div>
+
+  <table class="cmp">
+    <thead>
+      <tr>
+        <th style="width:38mm; text-align:left;">Característica</th>
+        <th><span class="pn">Silver SHM</span><span class="pp">Sin honorarios</span></th>
+        <th><span class="pn">Gold SHM</span><span class="pp">Sin honorarios</span></th>
+        <th><span class="pn">Silver CHM</span><span class="pp">Con honorarios</span></th>
+        <th><span class="pn">Gold CHM</span><span class="pp">Con honorarios</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th>Precio mensual</th>
+        <td class="price-cell">Bs 885</td>
+        <td class="price-cell">Bs 1.275</td>
+        <td class="price-cell">Bs 1.300</td>
+        <td class="price-cell">Bs 1.675</td>
+      </tr>
+      <tr>
+        <th>Forma de pago</th>
+        <td colspan="4" class="center">Igual en los 4 planes: <b>al contado</b> · <b>crédito 12 meses</b> · <b>crédito 24 meses</b></td>
+      </tr>
+      <tr>
+        <th>Tiempo de espera / activación</th>
+        <td colspan="4" class="center">No hay espera en días. A crédito, la <b>cirugía se activa</b> tras pagar <b>5 cuotas</b> (plan 12 meses) o <b>10 cuotas</b> (plan 24 meses)</td>
+      </tr>
+      <tr>
+        <th>Parto normal (vaginal)</th>
+        <td class="center"><span class="no">&#10007; No</span></td>
+        <td class="center"><span class="no">&#10007; No</span></td>
+        <td class="center"><span class="no">&#10007; No</span></td>
+        <td class="center"><span class="no">&#10007; No</span></td>
+      </tr>
+      <tr>
+        <th>Cesárea (programada)</th>
+        <td class="center"><span class="yes">&#10003; Sí</span></td>
+        <td class="center"><span class="yes">&#10003; Sí</span></td>
+        <td class="center"><span class="yes">&#10003; Sí</span></td>
+        <td class="center"><span class="yes">&#10003; Sí</span></td>
+      </tr>
+      <tr>
+        <th>Emergencias / urgencias</th>
+        <td class="center"><span class="no">&#10007; No mencionado</span></td>
+        <td class="center"><span class="no">&#10007; No mencionado</span></td>
+        <td class="center"><span class="no">&#10007; No mencionado</span></td>
+        <td class="center"><span class="no">&#10007; No mencionado</span></td>
+      </tr>
+      <tr>
+        <th>Recién nacido</th>
+        <td colspan="4" class="center">Igual en los 4 planes: <b>laboratorios del recién nacido</b> + cuidados y cuna durante la internación</td>
+      </tr>
+      <tr>
+        <th>Consultas prenatales</th>
+        <td class="center"><span class="no">&#10007; No</span><br><span class="note">Solo prequirúrgicas</span></td>
+        <td class="center"><span class="yes">&#10003; Sí</span><br><span class="note">3 trimestres completos</span></td>
+        <td class="center"><span class="no">&#10007; No</span><br><span class="note">Solo prequirúrgicas</span></td>
+        <td class="center"><span class="yes">&#10003; Sí</span><br><span class="note">3 trimestres completos</span></td>
+      </tr>
+      <tr>
+        <th>Estudios y laboratorios</th>
+        <td>Prequirúrgicos (cardiólogo, anestesiólogo, ECG) + labs del bebé</td>
+        <td><b>Completo:</b> labs prenatales de los 3 trimestres + ecografías + prequirúrgicos + labs del bebé</td>
+        <td>Prequirúrgicos (cardiólogo, anestesiólogo, ECG) + labs del bebé</td>
+        <td><b>Completo:</b> labs prenatales de los 3 trimestres + ecografías + prequirúrgicos + labs del bebé</td>
+      </tr>
+      <tr>
+        <th>Hospitalización</th>
+        <td colspan="4" class="center"><span class="yes">&#10003; Incluida en los 4 planes</span> &nbsp;<span class="note">— internación, quirófano, habitación estándar, recuperación anestésica y cuna del recién nacido</span></td>
+      </tr>
+      <tr>
+        <th>Honorarios médicos</th>
+        <td class="center"><span class="no">&#10007; No</span></td>
+        <td class="center"><span class="no">&#10007; No</span></td>
+        <td class="center"><span class="yes">&#10003; Sí</span><br><span class="note">Equipo quirúrgico completo</span></td>
+        <td class="center"><span class="yes">&#10003; Sí</span><br><span class="note">Equipo quirúrgico completo</span></td>
+      </tr>
+      <tr>
+        <th>Exclusiones principales</th>
+        <td colspan="4">Iguales en los 4 planes: solo cubre lo del <b>Anexo 2</b>; servicios extra los paga la clienta; <b>solo cesárea programada</b> (sin parto normal ni urgencias); <b>1 solo bebé</b>; solo Clínica de las Américas (Santa Cruz); estudios no realizados <b>no se reembolsan</b>; la falta de pago suspende la cobertura.</td>
+      </tr>
+      <tr>
+        <th>Beneficios adicionales</th>
+        <td class="center"><span class="note">—</span></td>
+        <td class="center">Control prenatal completo</td>
+        <td class="center">Honorarios del equipo médico</td>
+        <td class="center"><b>Prenatal + honorarios médicos</b></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note" style="margin-top:3mm;">SHM = Sin Honorarios Médicos · CHM = Con Honorarios Médicos. La cobertura de "recién nacido" se refiere a laboratorios y cuidados durante el nacimiento/internación, no a un seguro de salud del bebé posterior.</p>
+</div>
+
+<!-- ============ ANÁLISIS DETALLADO ============ -->
+<div class="page-break">
+  <h2 class="section-title"><span class="ic">&#9635;</span> Análisis detallado de cada plan</h2>
+  <p class="lead">Ordenados del más económico al más caro. Cada plan se explica en lenguaje simple.</p>
+
+  <!-- PLAN 1 -->
+  <div class="plan-card">
+    <div class="plan-head t1">
+      <div style="display:flex; align-items:center;">
+        <div class="rank">1</div>
+        <div>
+          <div class="pttl">Plan Silver · Sin honorarios médicos</div>
+          <div class="psub">"Maternidad solo cirugía sin honorarios médicos" · El más económico</div>
+        </div>
+      </div>
+      <div class="pprice"><div class="v">Bs 885</div><div class="u">por mes</div></div>
+    </div>
+    <div class="plan-body">
+      <div class="tagline"><b>En una frase:</b> cubre la cesárea programada (clínica, medicamentos y materiales) y los laboratorios del bebé, pero <b>no</b> el control prenatal ni los honorarios de los médicos.</div>
+
+      <h4>Precio</h4>
+      <ul>
+        <li><b>Precio mensual:</b> <span class="hl">Bs 885</span></li>
+        <li><b>Precio anual:</b> no figura en el documento. <span class="note">(Estimación referencial: 12 × Bs 885 = Bs 10.620)</span></li>
+        <li><b>Otros costos:</b> el control prenatal, los honorarios médicos y cualquier servicio fuera de la lista corren por cuenta de la clienta.</li>
+      </ul>
+
+      <div class="two-col">
+        <div>
+          <p class="mini-h inc">&#10003; ¿Qué incluye?</p>
+          <ul class="check">
+            <li>Cesárea programada: servicios de clínica, medicamentos y materiales.</li>
+            <li>Consultas prequirúrgicas (cardiólogo, anestesiólogo) y electrocardiograma.</li>
+            <li>Laboratorios del recién nacido.</li>
+            <li>Hospitalización: internación, quirófano, habitación, recuperación y cuna.</li>
+          </ul>
+        </div>
+        <div>
+          <p class="mini-h exc">&#10007; ¿Qué NO incluye?</p>
+          <ul class="cross">
+            <li>Control prenatal (consultas, ecografías y laboratorios del embarazo).</li>
+            <li>Honorarios médicos del equipo quirúrgico.</li>
+            <li>Parto normal y emergencias.</li>
+            <li>Atención fuera de la Clínica de las Américas.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4>Principales ventajas</h4>
+      <ul class="plus"><li>El precio más bajo de todos.</li><li>Asegura el costo más grande: la cesárea y la internación.</li></ul>
+      <h4>Principales limitaciones</h4>
+      <ul class="cross"><li>No acompaña el embarazo (sin prenatal).</li><li>Los honorarios médicos se pagan aparte.</li></ul>
+
+      <div class="reco"><b>Recomendado para:</b> parejas que buscan la <b>opción más económica</b> y que ya tienen resuelto (o pagarán por separado) el control prenatal y los honorarios médicos.</div>
+    </div>
+  </div>
+
+  <!-- PLAN 2 -->
+  <div class="plan-card">
+    <div class="plan-head t2">
+      <div style="display:flex; align-items:center;">
+        <div class="rank">2</div>
+        <div>
+          <div class="pttl">Plan Gold · Sin honorarios médicos</div>
+          <div class="psub">"Maternidad completo sin honorarios médicos" · Mejor relación costo–beneficio</div>
+        </div>
+      </div>
+      <div class="pprice"><div class="v">Bs 1.275</div><div class="u">por mes</div></div>
+    </div>
+    <div class="plan-body">
+      <div class="tagline"><b>En una frase:</b> acompaña todo el embarazo con el <b>control prenatal completo</b> y cubre la cesárea, pero <b>no</b> los honorarios de los médicos.</div>
+
+      <h4>Precio</h4>
+      <ul>
+        <li><b>Precio mensual:</b> <span class="hl">Bs 1.275</span></li>
+        <li><b>Precio anual:</b> no figura en el documento. <span class="note">(Estimación referencial: 12 × Bs 1.275 = Bs 15.300)</span></li>
+        <li><b>Otros costos:</b> los honorarios del equipo médico y los servicios fuera de la lista corren por cuenta de la clienta.</li>
+      </ul>
+
+      <div class="two-col">
+        <div>
+          <p class="mini-h inc">&#10003; ¿Qué incluye?</p>
+          <ul class="check">
+            <li><b>Control prenatal completo:</b> consultas, ecografías y laboratorios del 1er, 2do y 3er trimestre.</li>
+            <li>Cesárea programada: servicios de clínica, medicamentos y materiales.</li>
+            <li>Consultas prequirúrgicas y laboratorios del recién nacido.</li>
+            <li>Hospitalización completa asociada a la cesárea.</li>
+          </ul>
+        </div>
+        <div>
+          <p class="mini-h exc">&#10007; ¿Qué NO incluye?</p>
+          <ul class="cross">
+            <li>Honorarios médicos del equipo quirúrgico.</li>
+            <li>Parto normal y emergencias.</li>
+            <li>Atención fuera de la Clínica de las Américas.</li>
+            <li>Servicios o estudios fuera del listado (Anexo 2).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4>Principales ventajas</h4>
+      <ul class="plus"><li>Acompaña todo el embarazo con estudios y ecografías.</li><li>Cuesta casi lo mismo que el Silver con honorarios, pero suma todo el prenatal.</li></ul>
+      <h4>Principales limitaciones</h4>
+      <ul class="cross"><li>No paga los honorarios de los médicos.</li></ul>
+
+      <div class="reco"><b>Recomendado para:</b> personas que quieren <b>cuidar el embarazo de principio a fin</b> (controles y ecografías) con un costo razonable, y que pueden cubrir los honorarios médicos aparte.</div>
+    </div>
+  </div>
+
+  <!-- PLAN 3 -->
+  <div class="plan-card">
+    <div class="plan-head t3">
+      <div style="display:flex; align-items:center;">
+        <div class="rank">3</div>
+        <div>
+          <div class="pttl">Plan Silver · Con honorarios médicos</div>
+          <div class="psub">"Maternidad solo cirugía con honorarios médicos"</div>
+        </div>
+      </div>
+      <div class="pprice"><div class="v">Bs 1.300</div><div class="u">por mes</div></div>
+    </div>
+    <div class="plan-body">
+      <div class="tagline"><b>En una frase:</b> cubre la cesárea <b>y los honorarios de todo el equipo médico</b>, pero <b>no</b> incluye el control prenatal.</div>
+
+      <h4>Precio</h4>
+      <ul>
+        <li><b>Precio mensual:</b> <span class="hl">Bs 1.300</span></li>
+        <li><b>Precio anual:</b> no figura en el documento. <span class="note">(Estimación referencial: 12 × Bs 1.300 = Bs 15.600)</span></li>
+        <li><b>Otros costos:</b> el control prenatal y los servicios fuera de la lista corren por cuenta de la clienta.</li>
+      </ul>
+
+      <div class="two-col">
+        <div>
+          <p class="mini-h inc">&#10003; ¿Qué incluye?</p>
+          <ul class="check">
+            <li>Cesárea programada: servicios de clínica, medicamentos y materiales.</li>
+            <li><b>Honorarios médicos:</b> obstetra/cirujano, ayudante, anestesiólogo, neonatólogo e instrumentador.</li>
+            <li>Consultas prequirúrgicas y laboratorios del recién nacido.</li>
+            <li>Hospitalización completa asociada a la cesárea.</li>
+          </ul>
+        </div>
+        <div>
+          <p class="mini-h exc">&#10007; ¿Qué NO incluye?</p>
+          <ul class="cross">
+            <li>Control prenatal (consultas, ecografías y laboratorios del embarazo).</li>
+            <li>Parto normal y emergencias.</li>
+            <li>Atención fuera de la Clínica de las Américas.</li>
+            <li>Servicios o estudios fuera del listado (Anexo 2).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4>Principales ventajas</h4>
+      <ul class="plus"><li>No tendrás que pagar aparte a los médicos de la cirugía.</li><li>Cubre el evento del parto de forma más completa que el Silver básico.</li></ul>
+      <h4>Principales limitaciones</h4>
+      <ul class="cross"><li>No acompaña el embarazo (sin prenatal).</li><li>Cuesta un poco más que el Gold sin honorarios, que sí trae prenatal.</li></ul>
+
+      <div class="reco"><b>Recomendado para:</b> personas que quieren <b>llegar a la cesárea sin gastos sorpresa de honorarios</b> y que harán el control prenatal por otro medio.</div>
+    </div>
+  </div>
+
+  <!-- PLAN 4 -->
+  <div class="plan-card">
+    <div class="plan-head t4">
+      <div style="display:flex; align-items:center;">
+        <div class="rank">4</div>
+        <div>
+          <div class="pttl">Plan Gold · Con honorarios médicos</div>
+          <div class="psub">"Prenatal + cirugía con honorarios médicos" · El más completo</div>
+        </div>
+      </div>
+      <div class="pprice"><div class="v">Bs 1.675</div><div class="u">por mes</div></div>
+    </div>
+    <div class="plan-body">
+      <div class="tagline"><b>En una frase:</b> el plan más completo. Junta <b>todo</b>: control prenatal, cesárea y honorarios del equipo médico.</div>
+
+      <h4>Precio</h4>
+      <ul>
+        <li><b>Precio mensual:</b> <span class="hl">Bs 1.675</span></li>
+        <li><b>Precio anual:</b> no figura en el documento. <span class="note">(Estimación referencial: 12 × Bs 1.675 = Bs 20.100)</span></li>
+        <li><b>Otros costos:</b> solo lo que quede fuera del listado (Anexo 2).</li>
+      </ul>
+
+      <div class="two-col">
+        <div>
+          <p class="mini-h inc">&#10003; ¿Qué incluye?</p>
+          <ul class="check">
+            <li><b>Control prenatal completo:</b> consultas, ecografías y laboratorios del 1er, 2do y 3er trimestre.</li>
+            <li>Cesárea programada: servicios de clínica, medicamentos y materiales.</li>
+            <li><b>Honorarios médicos:</b> cirujano obstetra, primer ayudante, neonatólogo, anestesiólogo e instrumentador.</li>
+            <li>Consultas prequirúrgicas, laboratorios del recién nacido y hospitalización completa.</li>
+          </ul>
+        </div>
+        <div>
+          <p class="mini-h exc">&#10007; ¿Qué NO incluye?</p>
+          <ul class="cross">
+            <li>Parto normal y emergencias.</li>
+            <li>Atención fuera de la Clínica de las Américas.</li>
+            <li>Más de un bebé.</li>
+            <li>Servicios o estudios fuera del listado (Anexo 2).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4>Principales ventajas</h4>
+      <ul class="plus"><li>Es el más completo: no necesitas pagar prenatal ni honorarios aparte.</li><li>Mayor tranquilidad y previsibilidad de gastos.</li></ul>
+      <h4>Principales limitaciones</h4>
+      <ul class="cross"><li>Es el de mayor precio mensual.</li><li>Mantiene las mismas restricciones (solo cesárea programada, una clínica, un bebé).</li></ul>
+
+      <div class="reco"><b>Recomendado para:</b> personas que desean <b>la mayor cobertura de maternidad y más beneficios adicionales</b>, con todo resuelto en un solo plan.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ COMPARACIÓN FINAL ============ -->
+<div class="page-break">
+  <h2 class="section-title"><span class="ic">&#9878;</span> Comparación final</h2>
+
+  <div class="qa">
+    <div class="q">¿Cuál es el plan más económico?</div>
+    <div class="a">El <b>Silver · Sin honorarios médicos</b>, a <b>Bs 885 por mes</b>. Cubre la cesárea y la internación, sin prenatal ni honorarios.</div>
+  </div>
+  <div class="qa">
+    <div class="q">¿Cuál ofrece más beneficios?</div>
+    <div class="a">El <b>Gold · Con honorarios médicos</b> (Bs 1.675). Es el único que reúne control prenatal completo, cesárea y honorarios del equipo médico.</div>
+  </div>
+  <div class="qa">
+    <div class="q">¿Cuál tiene mejor relación costo–beneficio?</div>
+    <div class="a">El <b>Gold · Sin honorarios médicos</b> (Bs 1.275). Por casi el mismo precio que el Silver con honorarios (Bs 1.300), suma <b>todo el control prenatal</b>, que es lo que más se usa durante el embarazo.</div>
+  </div>
+  <div class="qa">
+    <div class="q">¿Cuál tiene más cobertura para maternidad?</div>
+    <div class="a">Nuevamente el <b>Gold · Con honorarios médicos</b>: acompaña el embarazo (prenatal) y cubre el parto por cesárea de forma integral (clínica + honorarios).</div>
+  </div>
+  <div class="qa">
+    <div class="q">¿Cuál tiene menos restricciones?</div>
+    <div class="a">Las restricciones (solo cesárea programada, una sola clínica, un solo bebé, sin emergencias) son <b>iguales en los 4 planes</b>. La diferencia es cuánto te cubren <i>dentro</i> de esas reglas: ahí el <b>Gold Con honorarios</b> es el que menos te deja pagar por fuera.</div>
+  </div>
+
+  <div class="callout info" style="margin-top:6mm;">
+    <h3>&#9888; Diferencias y puntos a aclarar entre documentos</h3>
+    <ul>
+      <li><b>Mismo plan, dos nombres:</b> el Gold con honorarios aparece como <i>"Prenatal + cirugía con honorarios médicos"</i> en la portada y como <i>"Maternidad completo con honorarios médicos"</i> en el detalle. Es el <b>mismo plan</b>.</li>
+      <li><b>Detalle de precio para notar:</b> el <b>Gold Sin honorarios (Bs 1.275)</b> cuesta <b>menos</b> que el <b>Silver Con honorarios (Bs 1.300)</b>, aunque el Gold trae el prenatal completo. Conviene comparar según lo que más valores: control del embarazo vs. honorarios médicos.</li>
+      <li><b>Precio anual:</b> ningún documento indica un precio anual; <b>solo el mensual</b>. Las cifras anuales de este informe son estimaciones referenciales (mensual × 12).</li>
+      <li><b>Validez de la oferta:</b> "15 días a partir de la fecha" aparece expresamente en un documento (Silver Sin honorarios). Conviene confirmar con la aseguradora si aplica a los 4 planes.</li>
+      <li><b>Parto normal y emergencias:</b> no se mencionan como cubiertos en ningún documento; los planes están diseñados para <b>cesárea programada</b>.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ CONCLUSIÓN ============ -->
+<div class="page-break">
+  <h2 class="section-title"><span class="ic">&#9733;</span> Conclusión y recomendación final</h2>
+  <p class="lead">Clasificación de los planes según su mejor fortaleza:</p>
+
+  <div class="medal-row">
+    <div class="medal g">
+      <div class="disc">&#9733;</div>
+      <div>
+        <div class="mttl">Mejor relación costo–beneficio — Gold · Sin honorarios médicos (Bs 1.275)</div>
+        <div class="mtxt">Por casi el mismo precio que un Silver con honorarios, incluye <b>todo el control prenatal</b>. Es la opción más inteligente para la mayoría: acompaña el embarazo completo y cubre la cesárea.</div>
+      </div>
+    </div>
+    <div class="medal s">
+      <div class="disc">&#9733;</div>
+      <div>
+        <div class="mttl">Mejor cobertura — Gold · Con honorarios médicos (Bs 1.675)</div>
+        <div class="mtxt">El plan más completo: <b>prenatal + cesárea + honorarios médicos</b>. Ideal si quieres máxima tranquilidad y evitar pagos por fuera. Es el de mayor precio.</div>
+      </div>
+    </div>
+    <div class="medal b">
+      <div class="disc">&#9733;</div>
+      <div>
+        <div class="mttl">Opción más económica — Silver · Sin honorarios médicos (Bs 885)</div>
+        <div class="mtxt">El precio más bajo. Asegura lo más costoso (cesárea e internación). Pensado para quien hará el prenatal y pagará los honorarios por separado.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <h3>&#10003; Recomendación final</h3>
+    <p style="margin-bottom:2mm;">Para la mayoría de las familias, el <b>Gold Sin honorarios (Bs 1.275)</b> es la elección más equilibrada: cuida todo el embarazo y cubre la cesárea con un costo moderado.</p>
+    <p style="margin-bottom:0;">Si el presupuesto lo permite y se busca la máxima cobertura sin sorpresas, el <b>Gold Con honorarios (Bs 1.675)</b> es el más completo. Y si el objetivo es gastar lo mínimo, el <b>Silver Sin honorarios (Bs 885)</b> cubre lo esencial del parto por cesárea.</p>
+  </div>
+
+  <hr class="soft">
+  <h3 class="sub-title" style="margin-top:0;">Nota metodológica y fuentes</h3>
+  <p class="note">Este informe se elaboró únicamente con la información contenida en los 4 documentos PDF (SLIP) proporcionados del producto "Maternidad Plena - Prepaga" de Nacional Seguros Vida y Salud S.A. No se añadió información externa. Las cifras anuales son estimaciones referenciales (precio mensual × 12) y no figuran como tales en los documentos. Ante cualquier duda, el detalle vinculante es el del contrato y su Anexo 2 (Detalle de prestaciones).</p>
+  <ul class="src-list">
+    <li>1Plan Gold SLIP Maternidad Plena_CHM.pdf — Plan Gold Con honorarios médicos (Bs 1.675)</li>
+    <li>1Plan Silver SLIP Maternidad Plena_CHM.pdf — Plan Silver Con honorarios médicos (Bs 1.300)</li>
+    <li>2Plan Gold SLIP Maternidad Plena_SHM.pdf — Plan Gold Sin honorarios médicos (Bs 1.275)</li>
+    <li>2Plan Silver SLIP Maternidad Plena_SHM.pdf — Plan Silver Sin honorarios médicos (Bs 885)</li>
+  </ul>
+  <p class="note">Contacto de la aseguradora indicado en los documentos: 800 10 7000 · www.nacionalseguros.com.bo</p>
+</div>
+
+</body>
+</html>
